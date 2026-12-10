@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+.next/
+out/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+
+# Datasets & Sample Media (large files and restricted raw corpora)
+datasets/raw/
+datasets/prepared/
+datasets/processed/
+datasets/cache/
+samples/
+*.jsonl
+*.parquet
+*.arrow
+*.tar
+*.tar.gz
+*.zip
+*.7z
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.tif
+*.tiff
+*.bmp
+!docs/**/*.png
+!docs/**/*.jpg
+
+# Model Checkpoints & Weights
+models/checkpoints/
+models/experiments/
+models/weights/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.h5
+*.keras
+*.npz
+
+# Logs, Experiments, Environment
+logs/
+runs/
+wandb/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

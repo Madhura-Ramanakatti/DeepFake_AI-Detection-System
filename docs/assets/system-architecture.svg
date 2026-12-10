@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1240" width="2000" height="1240" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="2000" height="1240" fill="#F2F6F3"/>
+<rect x="14" y="14" width="1972" height="1212" rx="18" fill="#F4F8F5" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="40.0" y="57.6" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0F172A" text-anchor="start">DeepFake AI Detection System — System Architecture</text>
+<text x="40.0" y="82.6" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F766E" text-anchor="start">Handwriting Analysis and Signature Analysis</text>
+<rect x="1420" y="34" width="540" height="58" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.6"/>
+<text x="1690.0" y="56.9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0E7490" text-anchor="middle">Privacy Mode: Ephemeral In-Memory Processing Only</text>
+<text x="1690.0" y="74.0" font-family="Consolas, monospace" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">storage_policy: &quot;ephemeral_in_memory_no_save&quot; · EXIF stripped</text>
+<rect x="35" y="255" width="390" height="485" rx="14" fill="#F8FAFC" stroke="#7C3AED" stroke-width="2.0" stroke-dasharray="9 6"/>
+<text x="52.0" y="278.9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#5B21B6" text-anchor="start">1. User &amp; Next.js Frontend (frontend/)</text>
+<rect x="480" y="255" width="895" height="485" rx="14" fill="#FFFFFF" stroke="#475569" stroke-width="2.0" stroke-dasharray="9 6"/>
+<text x="498.0" y="278.9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#334155" text-anchor="start">2. FastAPI Backend API (backend/app/main.py) — No Persistent Upload Storage</text>
+<rect x="1430" y="255" width="535" height="485" rx="14" fill="#F8FAFC" stroke="#334155" stroke-width="2.0" stroke-dasharray="9 6"/>
+<text x="1448.0" y="278.9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E293B" text-anchor="start">5. Frontend Results &amp; Disclaimers Display</text>
+<rect x="508" y="124" width="355" height="110" rx="15.0" fill="#CBD5E1" opacity="0.45"/>
+<path d="M 505,133.0 L 505,215.0 A 177.5,15.0 0 0,0 860,215.0 L 860,133.0 Z" fill="#FDE68A" stroke="#B45309" stroke-width="2.2"/>
+<ellipse cx="682.5" cy="133.0" rx="177.5" ry="15.0" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/>
+<text x="682.5" y="161.8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#78350F" text-anchor="middle">Offline Handwriting Datasets</text>
+<text x="682.5" y="178.0" font-family="Consolas, monospace" font-size="12" font-weight="400" fill="#451A03" text-anchor="middle">Teklia/IAM-line · to-be/OpenHand-Synth</text>
+<text x="682.5" y="193.1" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#451A03" text-anchor="middle">breitburg/penpal (unseen-source eval only)</text>
+<rect x="1008" y="124" width="345" height="110" rx="15.0" fill="#CBD5E1" opacity="0.45"/>
+<path d="M 1005,133.0 L 1005,215.0 A 172.5,15.0 0 0,0 1350,215.0 L 1350,133.0 Z" fill="#FED7AA" stroke="#C2410C" stroke-width="2.2"/>
+<ellipse cx="1177.5" cy="133.0" rx="172.5" ry="15.0" fill="#FFEDD5" stroke="#C2410C" stroke-width="2.2"/>
+<text x="1177.5" y="161.8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#7C2D12" text-anchor="middle">Handwriting Checkpoint Store</text>
+<text x="1177.5" y="178.0" font-family="Consolas, monospace" font-size="12" font-weight="400" fill="#431407" text-anchor="middle">models/checkpoints/convnext_handwriting.pt</text>
+<text x="1177.5" y="193.1" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#7C2D12" text-anchor="middle" font-style="italic">Loaded at startup by ModelRegistry</text>
+<rect x="59" y="305" width="350" height="190" rx="12" fill="#CBD5E1" opacity="0.55"/>
+<rect x="55" y="300" width="350" height="190" rx="12" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2.2"/>
+<text x="70.0" y="326.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#4C1D95" text-anchor="start">Handwriting Upload &amp; Checks</text>
+<text x="70.0" y="344.1" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#334155" text-anchor="start">Routes: / · /dashboard · /handwriting · /analyze</text>
+<text x="70.0" y="362.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1E293B" text-anchor="start">• Selects Handwriting Analysis (1 line/block img)</text>
+<text x="70.0" y="380.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1E293B" text-anchor="start">• Format (PNG/JPG/WebP), &lt;=10 MB, &gt;=16x16 px</text>
+<text x="70.0" y="398.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1E293B" text-anchor="start">• analyzeHandwritingImageQuality() checks</text>
+<text x="70.0" y="416.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F766E" text-anchor="start">• Ephemeral browser memory (never saved)</text>
+<rect x="509" y="305" width="360" height="190" rx="12" fill="#CBD5E1" opacity="0.55"/>
+<rect x="505" y="300" width="360" height="190" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="520.0" y="325.8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E3A8A" text-anchor="start">3a. Handwriting Validation &amp; Preprocess</text>
+<text x="520.0" y="344.0" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="start">POST /api/v1/analyze-handwriting</text>
+<text x="520.0" y="362.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">• validate_and_decode_image() + EXIF strip</text>
+<text x="520.0" y="380.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">• compute_handwriting_quality_warnings()</text>
+<text x="520.0" y="398.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">• normalize_handwriting_image() (128 px H)</text>
+<text x="520.0" y="416.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">• extract_handwriting_tile_arrays() (6x128x384)</text>
+<rect x="999" y="305" width="355" height="190" rx="12" fill="#CBD5E1" opacity="0.55"/>
+<rect x="995" y="300" width="355" height="190" rx="12" fill="#BFDBFE" stroke="#1E40AF" stroke-width="2.2"/>
+<text x="1010.0" y="325.8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E3A8A" text-anchor="start">3b. Handwriting Model Inference</text>
+<text x="1010.0" y="344.0" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1E40AF" text-anchor="start">ModelRegistry.predict_handwriting()</text>
+<text x="1010.0" y="363.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">Model: ConvNeXt-Tiny-Handwriting</text>
+<text x="1010.0" y="381.0" font-family="Consolas, monospace" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">Version: 0.2.0-phase9 (T-scaled logits)</text>
+<text x="1010.0" y="399.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">• Human-written vs. Synthetic/AI estimate</text>
+<text x="1010.0" y="417.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">• Predictive entropy uncertainty + warnings</text>
+<rect x="1454" y="305" width="495" height="190" rx="12" fill="#CBD5E1" opacity="0.55"/>
+<rect x="1450" y="300" width="495" height="190" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.2"/>
+<text x="1466.0" y="325.8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E3A8A" text-anchor="start">Handwriting Result (HandwritingAnalysisResponse)</text>
+<text x="1466.0" y="344.0" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="start">UI: HandwritingWorkspace.tsx</text>
+<text x="1466.0" y="362.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">• classification: Human-written / Synthetic AI / Uncertain</text>
+<text x="1466.0" y="380.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">• human_probability &amp; synthetic_probability</text>
+<text x="1466.0" y="398.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">• uncertainty_margin, confidence_label &amp; quality_warnings</text>
+<text x="1466.0" y="416.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-style="italic">• Research estimate notice (not authorship proof)</text>
+<rect x="59" y="525" width="350" height="195" rx="12" fill="#CBD5E1" opacity="0.55"/>
+<rect x="55" y="520" width="350" height="195" rx="12" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2.2"/>
+<text x="70.0" y="546.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#4C1D95" text-anchor="start">Signature Upload &amp; Checks</text>
+<text x="70.0" y="564.1" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#334155" text-anchor="start">Routes: / · /dashboard · /signature · /analyze</text>
+<text x="70.0" y="582.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1E293B" text-anchor="start">• Selects Signature Analysis (1 cropped image)</text>
+<text x="70.0" y="600.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1E293B" text-anchor="start">• Format (PNG/JPG/WebP), &lt;=10 MB, &gt;=16x16 px</text>
+<text x="70.0" y="618.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1E293B" text-anchor="start">• analyzeSignatureImageQuality() checks</text>
+<text x="70.0" y="636.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F766E" text-anchor="start">• Ephemeral browser memory (never saved)</text>
+<rect x="509" y="525" width="360" height="195" rx="12" fill="#CBD5E1" opacity="0.55"/>
+<rect x="505" y="520" width="360" height="195" rx="12" fill="#CCFBF1" stroke="#0F766E" stroke-width="2.2"/>
+<text x="520.0" y="545.8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#134E4A" text-anchor="start">4a. Signature Validation &amp; Preprocess</text>
+<text x="520.0" y="564.0" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0F766E" text-anchor="start">POST /api/v1/analyze-signature</text>
+<text x="520.0" y="582.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">• validate_and_decode_signature_image()</text>
+<text x="520.0" y="599.1" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">  (palette-safe &#x27;P&#x27;-&gt;RGB/RGBA + EXIF strip)</text>
+<text x="520.0" y="617.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">• compute_signature_quality_warnings()</text>
+<text x="520.0" y="635.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">• normalize_signature_otsu_v2() (224x224)</text>
+<rect x="999" y="525" width="355" height="195" rx="12" fill="#CBD5E1" opacity="0.55"/>
+<rect x="995" y="520" width="355" height="195" rx="12" fill="#99F6E4" stroke="#115E59" stroke-width="2.2"/>
+<text x="1010.0" y="545.8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#134E4A" text-anchor="start">4b. Signature Model Inference</text>
+<text x="1010.0" y="564.0" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#115E59" text-anchor="start">ModelRegistry.predict_single_signature()</text>
+<text x="1010.0" y="583.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">Model: convnext_tiny-SingleSignature-V2</text>
+<text x="1010.0" y="601.0" font-family="Consolas, monospace" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">Version: 0.2.0-sig-v2 (CEDAR T-scaled)</text>
+<text x="1010.0" y="619.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">• Genuine-like vs. Human-forgery-like / Inconclusive</text>
+<text x="1010.0" y="636.1" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#7F1D1D" text-anchor="start">• No reference match, AI-forgery, or identity proof</text>
+<rect x="1454" y="525" width="495" height="195" rx="12" fill="#CBD5E1" opacity="0.55"/>
+<rect x="1450" y="520" width="495" height="195" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.2"/>
+<text x="1466.0" y="545.8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#134E4A" text-anchor="start">Signature Result (SingleSignatureAnalysisResponse)</text>
+<text x="1466.0" y="564.0" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0F766E" text-anchor="start">UI: SignatureWorkspace.tsx</text>
+<text x="1466.0" y="582.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">• outcome: Genuine-like / Forgery-like / Inconclusive</text>
+<text x="1466.0" y="600.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">• genuine_score &amp; forged_score (human forgery only)</text>
+<text x="1466.0" y="618.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">• uncertainty_margin, confidence_label &amp; warnings</text>
+<text x="1466.0" y="636.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-style="italic">• Disclaimer: Not legal or signer-identity proof</text>
+<rect x="508" y="774" width="355" height="112" rx="15.0" fill="#CBD5E1" opacity="0.45"/>
+<path d="M 505,783.0 L 505,867.0 A 177.5,15.0 0 0,0 860,867.0 L 860,783.0 Z" fill="#FDE68A" stroke="#B45309" stroke-width="2.2"/>
+<ellipse cx="682.5" cy="783.0" rx="177.5" ry="15.0" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/>
+<text x="682.5" y="813.8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#78350F" text-anchor="middle">Offline Signature Dataset</text>
+<text x="682.5" y="830.0" font-family="Consolas, monospace" font-size="12" font-weight="400" fill="#451A03" text-anchor="middle">T0KII/signatures-dataset (CEDAR, 55 writers)</text>
+<text x="682.5" y="845.1" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#7C2D12" text-anchor="middle" font-style="italic">(Mels22/SigDetectVerifyFlow excluded: no labels)</text>
+<rect x="1008" y="774" width="345" height="112" rx="15.0" fill="#CBD5E1" opacity="0.45"/>
+<path d="M 1005,783.0 L 1005,867.0 A 172.5,15.0 0 0,0 1350,867.0 L 1350,783.0 Z" fill="#FED7AA" stroke="#C2410C" stroke-width="2.2"/>
+<ellipse cx="1177.5" cy="783.0" rx="172.5" ry="15.0" fill="#FFEDD5" stroke="#C2410C" stroke-width="2.2"/>
+<text x="1177.5" y="809.8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#7C2D12" text-anchor="middle">Signature v2 Checkpoint Store</text>
+<text x="1177.5" y="825.1" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#431407" text-anchor="middle">models/experiments/signature_v2/</text>
+<text x="1177.5" y="840.1" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#431407" text-anchor="middle">best_signature_v2.pt (loaded at startup)</text>
+<polyline points="405,395 505,395" fill="none" stroke="#1D4ED8" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="505,395 493.0,401.5 493.0,388.5" fill="#1D4ED8"/>
+<rect x="420.0" y="375.0" width="70.0" height="40.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="455.0" y="390.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">uploaded</text>
+<text x="455.0" y="406.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">image</text>
+<polyline points="865,395 995,395" fill="none" stroke="#1D4ED8" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="995,395 983.0,401.5 983.0,388.5" fill="#1D4ED8"/>
+<rect x="883.8" y="375.0" width="92.5" height="40.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="930.0" y="390.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">preprocessed</text>
+<text x="930.0" y="406.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">tiles</text>
+<polyline points="1350,395 1450,395" fill="none" stroke="#1D4ED8" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="1450,395 1438.0,401.5 1438.0,388.5" fill="#1D4ED8"/>
+<rect x="1359.2" y="375.0" width="81.5" height="40.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="1400.0" y="390.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">estimate +</text>
+<text x="1400.0" y="406.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">uncertainty</text>
+<polyline points="860,176 1005,176" fill="none" stroke="#B45309" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="10 6"/>
+<polygon points="1005,176 993.0,182.5 993.0,169.5" fill="#B45309"/>
+<rect x="872.2" y="156.0" width="119.5" height="40.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="932.0" y="171.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#B45309" text-anchor="middle">offline train / eval</text>
+<text x="932.0" y="187.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#B45309" text-anchor="middle">(not queried live)</text>
+<polyline points="1178,230 1178,300" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="1178,300 1171.5,288.0 1184.5,288.0" fill="#C2410C"/>
+<rect x="1125.8" y="253.0" width="104.5" height="24.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="1178.0" y="268.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#C2410C" text-anchor="middle">startup weights</text>
+<polyline points="405,618 505,618" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="505,618 493.0,624.5 493.0,611.5" fill="#0F766E"/>
+<rect x="420.0" y="598.0" width="70.0" height="40.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="455.0" y="613.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F766E" text-anchor="middle">uploaded</text>
+<text x="455.0" y="629.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F766E" text-anchor="middle">image</text>
+<polyline points="865,618 995,618" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="995,618 983.0,624.5 983.0,611.5" fill="#0F766E"/>
+<rect x="883.8" y="598.0" width="92.5" height="40.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="930.0" y="613.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F766E" text-anchor="middle">preprocessed</text>
+<text x="930.0" y="629.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F766E" text-anchor="middle">image</text>
+<polyline points="1350,618 1450,618" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="1450,618 1438.0,624.5 1438.0,611.5" fill="#0F766E"/>
+<rect x="1359.2" y="598.0" width="81.5" height="40.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="1400.0" y="613.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F766E" text-anchor="middle">estimate +</text>
+<text x="1400.0" y="629.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F766E" text-anchor="middle">uncertainty</text>
+<polyline points="860,825 1005,825" fill="none" stroke="#B45309" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="10 6"/>
+<polygon points="1005,825 993.0,831.5 993.0,818.5" fill="#B45309"/>
+<rect x="874.2" y="805.0" width="115.5" height="40.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="932.0" y="820.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#B45309" text-anchor="middle">offline train / cal</text>
+<text x="932.0" y="836.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#B45309" text-anchor="middle">(not queried live)</text>
+<polyline points="1178,768 1178,715" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="1178,715 1184.5,727.0 1171.5,727.0" fill="#C2410C"/>
+<rect x="1125.8" y="730.0" width="104.5" height="24.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="1178.0" y="745.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#C2410C" text-anchor="middle">startup weights</text>
+<rect x="35" y="920" width="1180" height="195" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>
+<text x="55.0" y="946.7" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Legend</text>
+<rect x="55" y="972" width="26" height="20" rx="4" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.8"/>
+<text x="90.0" y="984.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1E293B" text-anchor="start">Frontend UI &amp; Checks (ephemeral browser memory)</text>
+<rect x="470" y="972" width="26" height="20" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>
+<text x="505.0" y="984.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E3A8A" text-anchor="start">Handwriting Analysis Path (ConvNeXt-Tiny-Handwriting)</text>
+<rect x="895" y="972" width="26" height="20" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.8"/>
+<text x="930.0" y="984.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#134E4A" text-anchor="start">Signature Analysis Path (SingleSignature-V2)</text>
+<rect x="58" y="1021" width="32" height="30" rx="6" fill="#CBD5E1" opacity="0.45"/>
+<path d="M 55,1021 L 55,1041 A 16.0,6 0 0,0 87,1041 L 87,1021 Z" fill="#FDE68A" stroke="#B45309" stroke-width="1.6"/>
+<ellipse cx="71.0" cy="1021" rx="16.0" ry="6" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
+<text x="98.0" y="1032.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#78350F" text-anchor="start">Offline Datasets &amp; Local Checkpoints (never queried per upload)</text>
+<polyline points="515,1030 575,1030" fill="none" stroke="#1D4ED8" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="575,1030 563.0,1036.5 563.0,1023.5" fill="#1D4ED8"/>
+<text x="588.0" y="1032.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1E293B" text-anchor="start">Live Ephemeral Inference Flow</text>
+<polyline points="835,1030 895,1030" fill="none" stroke="#B45309" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="10 6"/>
+<polygon points="895,1030 883.0,1036.5 883.0,1023.5" fill="#B45309"/>
+<text x="908.0" y="1032.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#78350F" text-anchor="start">Offline Training / Calibration / Eval</text>
+<text x="55.0" y="1083.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="start" font-style="italic">Zero Upload Persistence: Neither raw uploads nor predictions are written to datasets, checkpoints, localStorage, or external databases.</text>
+<rect x="1240" y="920" width="725" height="195" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="1.8"/>
+<text x="1260.0" y="946.9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">Preserved API / Legacy Components (Not Active in Single-Image UI)</text>
+<text x="1260.0" y="965.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="start">• GET /api/v1/health — reports device, model readiness &amp; storage policy.</text>
+<text x="1260.0" y="983.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="start">• Opt-In Demo Mode (frontend/lib/mockInference.ts) — explicit client-side</text>
+<text x="1260.0" y="1001.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="start">  preview toggle only; live inference never silently falls back to mock outputs.</text>
+<text x="1260.0" y="1019.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="start">• Legacy POST /api/v1/compare-signatures (SiameseCNN-Contrastive,</text>
+<text x="1260.0" y="1037.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="start">  models/checkpoints/siamese_signature.pt) and v1 single_signature_clf.pt</text>
+<text x="1260.0" y="1055.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="start">  remain preserved on disk for reference/rollback; inactive in UI.</text>
+<rect x="35" y="1138" width="1930" height="68" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/>
+<text x="1000.0" y="1175.5" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#92400E" text-anchor="middle">Disclaimer: Research estimates only—not proof of AI authorship, identity, or legal signature authenticity.</text>
+</svg>
